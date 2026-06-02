@@ -134,3 +134,23 @@ _Note!_ For local deployment, you need to start a local node first and then run 
 ## Deployments
 
 After deployment, smart contract addresses can be found in the `/ignition/deployments/[network_name]/deployed_addresses.json` folder.
+
+## Deployed Addresses
+
+Tokens#BNB - 0xbD3CADf2eF5Bc51F814EbD67AB8d489143492Dfb
+Tokens#METALAMP - 0xC22308CE4425647548e71834209F7e12582bf93e
+Tokens#SHIBA - 0x1bd67aFB086232c56ADFb3E4e976B319aA409031
+Tokens#USDC - 0xe4d2e2c444b96829379Bf2f2cBEEFe3782fAB853
+Tokens#USDT - 0x90f4036eBB4ADE0378902107a84D625bf1675645
+Tokens#WBTC - 0xf97A9030b60AE7785eBf96B55785B4C0aF0F5c19
+UniswapV3#Multicall2 - 0x3E5d68a43465DBCcFcBf64116750C189f6161C8F
+UniswapV3#NFTDescriptor - 0x1Cbaa984d72DDbA30cCEA89Df6765617Cb517Da0
+UniswapV3#UniswapInterfaceMulticall - 0xB3656d7492eC0492AD790e6dB85f5746ad9FB521
+UniswapV3#UniswapV3Factory - 0xEdfBae750B750421319eBcf6CF7c0ed4262EA774
+UniswapV3#WETH9 - 0x018510726f144DB84130c4Dda59D6D49AA5E177d
+UniswapV3#NonfungibleTokenPositionDescriptor - 0x7B275f4A988c8D0eca2d33bd82CE4b70C390250F
+UniswapV3#QuoterV2 - 0xe3eA1Ba92435ce128aA890aABE9B2AF4FBc85E89
+UniswapV3#SwapRouter - 0xf0087afC96F8C21a1c877C521Fb3041f2E98C2c0
+UniswapV3#NonfungiblePositionManager - 0x3e6d0a5E09A521Ba523Ca978DD24bc72d2AAC7cD
+
+I want to create a case study for ArbDex, create a detialed case strudy for it, make sure to add contract address and explorer links too

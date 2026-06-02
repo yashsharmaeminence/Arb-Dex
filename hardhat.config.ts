@@ -8,9 +8,15 @@ const PRIVATE_KEY= process.env.PRIVATE_KEY as string;
 
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL;
 const AMOY_RPC_URL = process.env.AMOY_RPC_URL;
+const ARBITRUM_SEPOLIA_RPC_URL = process.env.ARBITRUM_SEPOLIA_RPC_URL;
 
-const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || '';
-const POLYGON_API_KEY = process.env.POLYGON_API_KEY || '';
+// Etherscan API v2 uses a single API key across supported chains.
+// We'll accept any of these env vars to keep backwards compatibility with your .env.
+const ETHERSCAN_API_KEY =
+  process.env.ETHERSCAN_API_KEY ||
+  process.env.ARBISCAN_API_KEY ||
+  process.env.POLYGON_API_KEY ||
+  '';
 
 const config: HardhatUserConfig = {
   solidity: {
@@ -44,21 +50,25 @@ const config: HardhatUserConfig = {
     amoy: {
       url: AMOY_RPC_URL,
       accounts: [PRIVATE_KEY],
-    }
+    },
+    arbitrumSepolia: {
+      url: ARBITRUM_SEPOLIA_RPC_URL,
+      chainId: 421614,
+      accounts: [PRIVATE_KEY],
+    },
   },
   etherscan: {
-    apiKey: {
-      sepolia: ETHERSCAN_API_KEY,
-      amoy: POLYGON_API_KEY
-    },
-    customChains: [{
-      network: "amoy",
-      chainId: 80002,
-      urls: {
-        apiURL: "https://api-amoy.polygonscan.com/api",
-        browserURL: "https://amoy.polygonscan.com"
+    apiKey: ETHERSCAN_API_KEY,
+    customChains: [
+      {
+        network: "amoy",
+        chainId: 80002,
+        urls: {
+          apiURL: "https://api-amoy.polygonscan.com/api",
+          browserURL: "https://amoy.polygonscan.com"
+        }
       }
-    }]
+    ]
   }
 };
 

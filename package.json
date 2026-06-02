@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "description": "Uniswap v3 fork. Combines smart contracts from two repositories: Core and Periphery",
   "devDependencies": {
-    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.7",
+    "@nomicfoundation/hardhat-ignition": "^0.15.16",
+    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.17",
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "@nomicfoundation/hardhat-verify": "^2.0.11",
+    "@nomicfoundation/hardhat-verify": "^2.1.3",
     "dotenv": "^16.4.5",
     "hardhat": "^2.22.15"
   },
   "scripts": {
-    "test": "mocha"
+    "test": "mocha",
+    "deploy:arbsepolia": "npx hardhat ignition deploy ignition/modules/UniswapV3.ts --network arbitrumSepolia --deployment-id arbitrumSepolia && npx hardhat run scripts/verifyArbitrumSepolia.js --network arbitrumSepolia"
   },
   "engines": {
     "npm": "=8.19.2",
