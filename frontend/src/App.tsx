@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Layout } from "@/components/Layout";
 import { wagmiConfig } from "@/lib/wagmi";
+import LandingPage from "./pages/LandingPage";
 import SwapPage from "./pages/SwapPage";
 import PoolPage from "./pages/PoolPage";
 import PositionsPage from "./pages/PositionsPage";
@@ -35,7 +36,7 @@ const App = () => (
             <BrowserRouter>
               <Layout>
                 <Routes>
-                  <Route path="/" element={<Navigate to="/swap" replace />} />
+                  <Route path="/" element={<LandingPage />} />
                   <Route path="/swap" element={<SwapPage />} />
                   <Route path="/pool" element={<PoolPage />} />
                   <Route path="/positions" element={<PositionsPage />} />

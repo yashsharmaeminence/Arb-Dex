@@ -1,12 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { ArrowLeftRight, Droplets, LayoutGrid, Coins, Settings } from 'lucide-react';
+import { ArrowLeftRight, Droplets, LayoutGrid, Coins, Settings, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { BrandMark } from '@/components/BrandMark';
 import { Button } from '@/components/ui/button';
 
 const NAV_ITEMS = [
+  { path: '/', label: 'Home', icon: Home },
   { path: '/swap', label: 'Swap', icon: ArrowLeftRight },
   { path: '/pool', label: 'Pool', icon: Droplets },
   { path: '/positions', label: 'Positions', icon: LayoutGrid },
@@ -36,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map(item => {
-                const isActive = location.pathname === item.path || (item.path === '/swap' && location.pathname === '/');
+                const isActive = location.pathname === item.path;
                 return (
                   <Link
                     key={item.path}
@@ -116,7 +117,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Mobile nav */}
         <div className="flex items-center justify-around border-t border-border/40 px-2 py-1 md:hidden">
           {NAV_ITEMS.map(item => {
-            const isActive = location.pathname === item.path || (item.path === '/swap' && location.pathname === '/');
+            const isActive = location.pathname === item.path;
             return (
               <Link
                 key={item.path}
